@@ -1,0 +1,47 @@
+{
+  "name": "mcp-write-safe",
+  "version": "0.1.0",
+  "main": "dist/server.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test test/*.test.ts",
+    "start": "tsx src/cli.ts",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "license": "MIT",
+  "description": "A task-manager MCP server that supports writes safely: destructive actions need explicit confirmation, deletes land in a recoverable trash instead of being purged, and every write is appended to an audit log.",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "ai-agent",
+    "audit-log",
+    "task-manager"
+  ],
+  "author": "Juan Miguel Abellán",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/JuanMiguelAbellan/mcp-write-safe"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.30.0",
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  },
+  "type": "module",
+  "bin": {
+    "mcp-write-safe": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  }
+}
